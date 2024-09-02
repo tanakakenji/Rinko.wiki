@@ -1,29 +1,14 @@
-# 文字列操作ガイド（C++とPython例付き）
-
-## 目次
-1. [はじめに](#はじめに)
-2. [一般的なデータ構造](#一般的なデータ構造)
-3. [一般的な文字列アルゴリズム](#一般的な文字列アルゴリズム)
-4. [時間複雑度](#時間複雑度)
-5. [別の文字列を含む操作](#別の文字列を含む操作)
-6. [面接時に注意すべきこと](#面接時に注意すべきこと)
-7. [テクニック](#テクニック)
-   7.1. [文字のカウント](#文字のカウント)
-   7.2. [ユニークな文字の文字列](#ユニークな文字の文字列)
-   7.3. [アナグラム](#アナグラム)
-   7.4. [回文](#回文)
-
 ## 1. はじめに
 文字列は文字の配列です。配列に適用される多くのヒントは文字列にも適用されます。このページを読む前に、配列に関するページを読むことをお勧めします。
 
 ## 2. 一般的なデータ構造
 文字列の検索に使用される一般的なデータ構造：
-- トライ（プレフィックスツリー）
-- サフィックスツリー
+- [トライ（プレフィックスツリー）](https://github.com/tanakakenji/Rinko/wiki/Trie-(Prefix-Tree))
+- [サフィックスツリー](https://github.com/tanakakenji/Rinko/wiki/%E3%82%B5%E3%83%95%E3%82%A3%E3%83%83%E3%82%AF%E3%82%B9%E3%83%84%E3%83%AA%E3%83%BC)
 
 ## 3. 一般的な文字列アルゴリズム
-- Rabin-Karp：ローリングハッシュを使用した効率的な部分文字列検索
-- KMP：効率的な部分文字列検索
+- [Rabin-Karp：ローリングハッシュを使用した効率的な部分文字列検索](https://github.com/tanakakenji/Rinko/wiki/Rabin%E2%80%90Karp%EF%BC%9A%E3%83%AD%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%E3%83%8F%E3%83%83%E3%82%B7%E3%83%A5%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%9F%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E9%83%A8%E5%88%86%E6%96%87%E5%AD%97%E5%88%97%E6%A4%9C%E7%B4%A2)
+- [KMP：効率的な部分文字列検索](https://github.com/tanakakenji/Rinko/wiki/KMP-(Knuth%E2%80%90Morris%E2%80%90Pratt)-%E3%82%A2%E3%83%AB%E3%82%B4%E3%83%AA%E3%82%BA%E3%83%A0%E3%81%AE%E8%A7%A3%E8%AA%AC%E3%81%A8C--%E5%AE%9F%E8%A3%85)
 
 ## 4. 時間複雑度
 文字列は文字の配列なので、基本的な文字列操作の時間複雑度は配列操作のそれと密接に関連しています。
@@ -131,54 +116,14 @@ if (charSet.size() == unique.length()) {
 ### 7.1. 文字のカウント
 文字列内の文字の頻度をカウントする必要がある場合が多くあります。最も一般的な方法は、ハッシュテーブル/マップを使用することです。
 
-#### C++例:
-```cpp
-#include <unordered_map>
-#include <string>
-
-std::unordered_map<char, int> countCharacters(const std::string& str) {
-    std::unordered_map<char, int> charCount;
-    for (char c : str) {
-        charCount[c]++;
-    }
-    return charCount;
-}
-```
-
-#### Python例:
-```python
-from collections import Counter
-
-def count_characters(s):
-    return Counter(s)
-```
+[例題](https://github.com/tanakakenji/Rinko/wiki/%E6%96%87%E5%AD%97%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF)
 
 注意：ラテン文字の文字列のカウンターに必要なスペースの複雑さはO(n)ではなくO(1)です。これは、上限が文字の範囲（通常26の固定定数）だからです。
 
 ### 7.2. ユニークな文字の文字列
 ユニークな文字で構成される文字列の文字をカウントするための巧妙な方法として、26ビットのビットマスクを使用して、どの小文字のラテン文字が文字列内にあるかを示すことができます。
 
-#### C++例:
-```cpp
-#include <string>
-
-int createBitmask(const std::string& word) {
-    int mask = 0;
-    for (char c : word) {
-        mask |= (1 << (c - 'a'));
-    }
-    return mask;
-}
-```
-
-#### Python例:
-```python
-def create_bitmask(word):
-    mask = 0
-    for c in word:
-        mask |= (1 << (ord(c) - ord('a')))
-    return mask
-```
+[例題](https://github.com/tanakakenji/Rinko/wiki/String-of-unique-characters)
 
 2つの文字列に共通の文字があるかどうかを判断するには、2つのビットマスクに対して「&」演算を実行します。結果が0でない場合、2つの文字列には共通の文字があります。
 
@@ -187,93 +132,13 @@ def create_bitmask(word):
 
 2つの文字列がアナグラムであるかどうかを判断する方法：
 
-#### C++例 (ソートを使用):
-```cpp
-#include <algorithm>
-#include <string>
-
-bool isAnagram(std::string s1, std::string s2) {
-    if (s1.length() != s2.length()) return false;
-    std::sort(s1.begin(), s1.end());
-    std::sort(s2.begin(), s2.end());
-    return s1 == s2;
-}
-```
-
-#### Python例 (文字カウントを使用):
-```python
-from collections import Counter
-
-def is_anagram(s1, s2):
-    if len(s1) != len(s2):
-        return False
-    return Counter(s1) == Counter(s2)
-```
+[例題](https://github.com/tanakakenji/Rinko/wiki/%E3%82%A2%E3%83%8A%E3%82%B0%E3%83%A9%E3%83%A0)
 
 ### 7.4. 回文
 回文は、前から読んでも後ろから読んでも同じ語句になる単語、フレーズ、数字、またはその他の文字の並びです。
 
-#### C++例 (2ポインタ法):
-```cpp
-#include <string>
-
-bool isPalindrome(const std::string& s) {
-    int left = 0, right = s.length() - 1;
-    while (left < right) {
-        if (s[left] != s[right]) return false;
-        left++;
-        right--;
-    }
-    return true;
-}
-```
-
-#### Python例 (文字列スライスを使用):
-```python
-def is_palindrome(s):
-    return s == s[::-1]
-```
+[例題](https://github.com/tanakakenji/Rinko/wiki/Palindrome)
 
 回文の数を数える問題では、中央から外側に向かって移動する2つのポインタを使用するのが一般的なテクニックです。回文は偶数または奇数の長さである可能性があることに注意してください。
-
-#### C++例 (回文の部分文字列をカウント):
-```cpp
-#include <string>
-
-int countPalindromes(const std::string& s) {
-    int count = 0;
-    for (int i = 0; i < s.length(); i++) {
-        // 奇数長の回文
-        for (int j = 0; i-j >= 0 && i+j < s.length() && s[i-j] == s[i+j]; j++) {
-            count++;
-        }
-        // 偶数長の回文
-        for (int j = 0; i-j >= 0 && i+j+1 < s.length() && s[i-j] == s[i+j+1]; j++) {
-            count++;
-        }
-    }
-    return count;
-}
-```
-
-#### Python例 (回文の部分文字列をカウント):
-```python
-def count_palindromes(s):
-    count = 0
-    for i in range(len(s)):
-        # 奇数長の回文
-        count += expand_around_center(s, i, i)
-        # 偶数長の回文
-        count += expand_around_center(s, i, i+1)
-    return count
-
-def expand_around_center(s, left, right):
-    count = 0
-    while left >= 0 and right < len(s) and s[left] == s[right]:
-        count += 1
-        left -= 1
-        right += 1
-    return count
-```
 
 これらの例は、部分文字列の場合を示しています。部分列の場合は、重複する部分問題があるため、動的プログラミングを使用する必要があります。
