@@ -21,84 +21,50 @@ Rabin-Karp アルゴリズムは、文字列内の部分文字列（パターン
 
 ## 3. C++での Rabin-Karp アルゴリズムの実装
 
-以下に、Rabin-Karp アルゴリズムの C++ 実装を示します：
+まず、Rabin-Karp アルゴリズムとは、文字列の中から特定のパターンを効率的に検索するアルゴリズムです。このアルゴリズムの特徴は、ハッシュ関数とローリングハッシュを使用することで、検索の効率を高めているところにあります。
+
+では、コードを書いていきましょう。まず、必要なヘッダファイルをインクルードします。
 
 ```cpp
 #include <iostream>
 #include <string>
 #include <vector>
+```
 
+`iostream`は入出力に、`string`は文字列の操作に、`vector`は動的配列を使用するために必要です。
+
+次に、`RabinKarp`クラスを定義します。このクラスの中に、アルゴリズムに必要な関数を実装していきます。
+
+```cpp
 class RabinKarp {
 private:
     static const int PRIME = 101;  // ハッシュ計算に使用する素数
     
     // 文字列のハッシュ値を計算する関数
     long long calculateHash(const std::string& str, int length) {
-        long long hash = 0;
-        for (int i = 0; i < length; i++) {
-            hash = (hash * 256 + str[i]) % PRIME;
-        }
-        return hash;
+        // ...
     }
     
     // ローリングハッシュを計算する関数
     long long recalculateHash(long long oldHash, char oldChar, char newChar, long long power) {
-        long long newHash = (oldHash - oldChar * power) % PRIME;
-        newHash = (newHash * 256 + newChar) % PRIME;
-        return newHash < 0 ? newHash + PRIME : newHash;
+        // ...
     }
     
     // 256のpower乗をPRIMEで割った余りを計算する関数
     long long calculatePower(int power) {
-        long long result = 1;
-        for (int i = 0; i < power; i++) {
-            result = (result * 256) % PRIME;
-        }
-        return result;
+        // ...
     }
-
 public:
     // パターンを検索する関数
     std::vector<int> search(const std::string& text, const std::string& pattern) {
-        std::vector<int> result;
-        int n = text.length();
-        int m = pattern.length();
-        
-        if (m > n) return result;
-        
-        long long patternHash = calculateHash(pattern, m);
-        long long textHash = calculateHash(text, m);
-        long long power = calculatePower(m - 1);
-        
-        for (int i = 0; i <= n - m; i++) {
-            if (patternHash == textHash) {
-                bool match = true;
-                for (int j = 0; j < m; j++) {
-                    if (text[i + j] != pattern[j]) {
-                        match = false;
-                        break;
-                    }
-                }
-                if (match) {
-                    result.push_back(i);
-                }
-            }
-            
-            if (i < n - m) {
-                textHash = recalculateHash(textHash, text[i], text[i + m], power);
-            }
-        }
-        
-        return result;
+        // ...
     }
 };
 ```
 
-## 4. アルゴリズムの詳細な解説
+`PRIME`は、ハッシュ計算に使用する素数です。素数を使うことで、ハッシュ値の衝突を減らすことができます。
 
-### 4.1 ハッシュ関数
-
-ハッシュ関数は文字列を数値に変換します。この実装では、各文字のASCII値を256進数の桁として扱い、素数（この場合は101）で割った余りを使用しています。
+次に、`calculateHash`関数を実装します。この関数は、与えられた文字列のハッシュ値を計算します。
 
 ```cpp
 long long calculateHash(const std::string& str, int length) {
@@ -110,9 +76,9 @@ long long calculateHash(const std::string& str, int length) {
 }
 ```
 
-### 4.2 ローリングハッシュ
+ここでは、文字列の各文字をASCIIコードに変換し、256進数のように扱って計算しています。`% PRIME`を使うことで、ハッシュ値を素数で割った余りを求めています。
 
-ローリングハッシュは、直前の部分文字列のハッシュ値を利用して、新しい部分文字列のハッシュ値を効率的に計算します。
+次は、`recalculateHash`関数です。この関数は、ローリングハッシュを使って、既存のハッシュ値から新しいハッシュ値を効率的に計算します。
 
 ```cpp
 long long recalculateHash(long long oldHash, char oldChar, char newChar, long long power) {
@@ -122,12 +88,68 @@ long long recalculateHash(long long oldHash, char oldChar, char newChar, long lo
 }
 ```
 
-### 4.3 検索プロセス
+ここでは、前の部分文字列のハッシュ値(`oldHash`)から、最初の文字(`oldChar`)を取り除き、新しい文字(`newChar`)を追加することで、新しい部分文字列のハッシュ値を計算しています。`power`は、`oldChar`に掛ける値で、256の累乗をPRIMEで割った余りを表します。
+
+`calculatePower`関数は、`power`の値を計算するために使います。
+
+```cpp
+long long calculatePower(int power) {
+    long long result = 1;
+    for (int i = 0; i < power; i++) {
+        result = (result * 256) % PRIME;
+    }
+    return result;
+}
+```
+
+最後に、`search`関数を実装します。この関数は、与えられたテキスト内でパターンを検索し、パターンが見つかった位置を返します。
+
+```cpp
+std::vector<int> search(const std::string& text, const std::string& pattern) {
+    std::vector<int> result;
+    int n = text.length();
+    int m = pattern.length();
+    
+    if (m > n) return result;
+    
+    long long patternHash = calculateHash(pattern, m);
+    long long textHash = calculateHash(text, m);
+    long long power = calculatePower(m - 1);
+    
+    for (int i = 0; i <= n - m; i++) {
+        if (patternHash == textHash) {
+            bool match = true;
+            for (int j = 0; j < m; j++) {
+                if (text[i + j] != pattern[j]) {
+                    match = false;
+                    break;
+                }
+            }
+            if (match) {
+                result.push_back(i);
+            }
+        }
+        
+        if (i < n - m) {
+            textHash = recalculateHash(textHash, text[i], text[i + m], power);
+        }
+    }
+    
+    return result;
+}
+```
+
+この関数では、以下のステップでパターンを検索します：
 
 1. パターンとテキストの最初の部分文字列のハッシュ値を計算します。
 2. ハッシュ値が一致した場合、文字ごとに比較して完全一致を確認します。
 3. テキスト内の次の部分文字列に移動し、ローリングハッシュを使用して新しいハッシュ値を計算します。
-4. 手順2と3を繰り返します。
+4. ステップ2と3を繰り返します。
+
+`result`ベクターには、パターンが見つかった位置が格納されます。
+
+以上が、Rabin-Karp アルゴリズムのC++実装の解説です。ハッシュ関数とローリングハッシュを使うことで、効率的な文字列検索を実現しています。
+
 
 ## 5. 使用例
 
