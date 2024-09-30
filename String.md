@@ -7,7 +7,7 @@
 - [プレフィックスツリーとプレフィックストライの解説](https://github.com/tanakakenji/Rinko/wiki/%E3%83%97%E3%83%AC%E3%83%95%E3%82%A3%E3%83%83%E3%82%AF%E3%82%B9%E3%83%84%E3%83%AA%E3%83%BC%E3%81%A8%E3%83%97%E3%83%AC%E3%83%95%E3%82%A3%E3%83%83%E3%82%AF%E3%82%B9%E3%83%88%E3%83%A9%E3%82%A4%E3%81%AE%E8%A7%A3%E8%AA%AC)
 - [トライ（プレフィックスツリー）](https://www.geeksforgeeks.org/introduction-to-trie-data-structure-and-algorithm-tutorials/)
 - [トライとパトリシア](http://www.nct9.ne.jp/m_hiroi/light/pyalgo09.html)
-- [Ukkonenのアルゴリズム]()
+- [Ukkonenのアルゴリズム](https://github.com/tanakakenji/Rinko/wiki/Ukkonen%E3%81%AE%E3%82%A2%E3%83%AB%E3%82%B4%E3%83%AA%E3%82%BA%E3%83%A0)
 - [サフィックスツリー](https://github.com/tanakakenji/Rinko/wiki/%E3%82%B5%E3%83%95%E3%82%A3%E3%83%83%E3%82%AF%E3%82%B9%E3%83%84%E3%83%AA%E3%83%BC)
 
 ## 3. 一般的な文字列アルゴリズム
