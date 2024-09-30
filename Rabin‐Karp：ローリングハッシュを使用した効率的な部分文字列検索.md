@@ -153,34 +153,76 @@ std::vector<int> search(const std::string& text, const std::string& pattern) {
 
 ## 5. 使用例
 
+では、Rabin-Karp アルゴリズムの実際の使用例を見てみましょう。
+
 ```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
 int main() {
-    RabinKarp rk;
-    std::string text = "ABABDABACDABABCABAB";
-    std::string pattern = "ABABCABAB";
-    
-    std::vector<int> positions = rk.search(text, pattern);
-    
-    if (positions.empty()) {
-        std::cout << "Pattern not found." << std::endl;
+    std::string text = "abracadabra";
+    std::string pattern = "abr";
+
+    RabinKarp rabinKarp;
+    std::vector<int> result = rabinKarp.search(text, pattern);
+
+    if (result.empty()) {
+        std::cout << "パターンが見つかりませんでした。" << std::endl;
     } else {
-        std::cout << "Pattern found at positions: ";
-        for (int pos : positions) {
-            std::cout << pos << " ";
+        std::cout << "パターンが見つかった位置：";
+        for (int i = 0; i < result.size(); i++) {
+            std::cout << result[i] << " ";
         }
         std::cout << std::endl;
     }
-    
+
     return 0;
 }
 ```
 
-出力：
-```
-Pattern found at positions: 10
+この例では、`"abracadabra"`という文字列の中から、`"abr"`というパターンを検索しています。
+
+`RabinKarp`クラスのインスタンスを作成し、`search`関数を呼び出して検索を行います。
+
+```cpp
+RabinKarp rabinKarp;
+std::vector<int> result = rabinKarp.search(text, pattern);
 ```
 
-この例では、テキスト "ABABDABACDABABCABAB" 内でパターン "ABABCABAB" を検索しています。アルゴリズムは正しく位置 10 を見つけ出しています。
+`search`関数は、パターンが見つかった位置を`vector<int>`型で返します。
+
+結果を確認するために、`result`が空であるかどうかを確認します。空の場合は、パターンが見つからなかったことを意味します。
+
+```cpp
+if (result.empty()) {
+    std::cout << "パターンが見つかりませんでした。" << std::endl;
+} else {
+    std::cout << "パターンが見つかった位置：";
+    for (int i = 0; i < result.size(); i++) {
+        std::cout << result[i] << " ";
+    }
+    std::cout << std::endl;
+}
+```
+
+パターンが見つかった場合は、その位置を出力します。
+
+この例を実行すると、以下のような出力が得られます：
+
+```
+パターンが見つかった位置：0 7
+```
+
+これは、`"abr"`というパターンが、`"abracadabra"`の0番目と7番目の位置に見つかったことを示しています。
+
+Rabin-Karp アルゴリズムは、文字列検索だけでなく、重複検出やプラグイアリズム検出などにも応用できます。
+
+また、このアルゴリズムの時間計算量は、平均でO(n+m)（nはテキストの長さ、mはパターンの長さ）です。ただし、ハッシュ値の衝突が多く発生する場合、最悪でO(nm)になることがあります。
+
+以上が、Rabin-Karp アルゴリズムの解説でした。アルゴリズムの仕組みを理解し、実装できるようになれば、様々な問題に応用できるようになるでしょう。
+
+これからも、アルゴリズムの学習を楽しんでいってくださいね。がんばりましょう！
 
 ## 6. Rabin-Karp アルゴリズムの利点と欠点
 
