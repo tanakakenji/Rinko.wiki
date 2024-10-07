@@ -13,6 +13,11 @@ KMP (Knuth-Morris-Pratt) アルゴリズムは、文字列内の部分文字列�
 
 ## 2. アルゴリズムの基本的な考え方
 
+https://www.youtube.com/watch?v=zYuWNezP50Q
+https://www.youtube.com/watch?v=7JjspD0qBJE
+https://daeudaeu.com/kmp/
+
+
 1. パターンの接頭辞情報を事前に計算し、失敗関数（または部分一致テーブル）を作成
 2. テキストとパターンを左から右へ比較
 3. 不一致が発生した場合、失敗関数を使用して次の比較位置にジャンプ
