@@ -25,7 +25,7 @@ def fib(n):
 * **参考資料**
     * [Recursion, University of Utah](URL)
 * **動画**
-    * [Tail Recursion, University of Washington](URL)
+    * [Tail Recursion, University of Washington](https://www.coursera.org/lecture/programming-languages/tail-recursion-YZic1)
 
 **面接中に注意すべきこと**
 
@@ -47,9 +47,9 @@ def fib(n):
 
 これらは、このトピックを学習していて、必須の質問を練習した場合に練習すべき重要な質問です。
 
-* [Generate Parentheses](URL)
-* [Combinations](URL)
-* [Subsets](URL)
+* [Generate Parentheses](https://github.com/tanakakenji/Rinko/wiki/Generate-Parentheses)
+* [Combinations](https://github.com/tanakakenji/Rinko/wiki/Combinations)
+* [Subsets](https://github.com/tanakakenji/Rinko/wiki/Subsets)
 
 **推奨される練習問題**
 
