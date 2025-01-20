@@ -3,3 +3,4 @@
 - [Array](https://github.com/tanakakenji/Rinko/wiki/Array)
 - [String](https://github.com/tanakakenji/Rinko/wiki/String)
 - [Hash Table](https://github.com/tanakakenji/Rinko/wiki/Hash-Table)
+- [Recursion](https://github.com/tanakakenji/Rinko/wiki/Recursion)
