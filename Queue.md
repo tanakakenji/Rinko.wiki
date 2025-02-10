@@ -13,7 +13,7 @@
 - [To Queue Or Not To Queue, basecs](https://medium.com/basecs/to-queue-or-not-to-queue-2653b3237317)
 
 ### 動画
-- [Queues, University of California San Diego](https://www.youtube.com/watch?v=bZQQ5cFQ84Y)
+- [Queues, University of California San Diego](https://www.coursera.org/lecture/data-structures/queues-EShpq)
 
 ---
 
