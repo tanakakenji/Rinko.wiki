@@ -27,8 +27,8 @@
 - [What's a Linked List, Anyway? [Part 2], basecs](https://medium.com/basecs/whats-a-linked-list-anyway-part-2-131d96f71996)
 
 ### 動画
-- [Singly-linked lists, University of California San Diego](https://www.youtube.com/watch?v=9OZClN2lf8E)
-- [Doubly linked lists, University of California San Diego](https://www.youtube.com/watch?v=VOQNf1VxU30)
+- [Singly-linked lists, University of California San Diego](https://www.coursera.org/lecture/data-structures/singly-linked-lists-kHhgK)
+- [Doubly linked lists, University of California San Diego](https://www.coursera.org/lecture/data-structures/doubly-linked-lists-jpGKD)
 
 ---
 
