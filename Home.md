@@ -5,3 +5,7 @@
 - [Hash Table](https://github.com/tanakakenji/Rinko/wiki/Hash-Table)
 - [Recursion](https://github.com/tanakakenji/Rinko/wiki/Recursion)
 - [Sorting and searching](https://github.com/tanakakenji/Rinko/wiki/Sorting-and-searching)
+
+# データ構造
+
+- [Matrix]()
