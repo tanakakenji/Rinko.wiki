@@ -17,7 +17,7 @@
 - [Stacks and Overflows, basecs](https://medium.com/basecs/stacks-and-overflows-dbcf7854e87b)
 
 ### 動画
-- [Stacks, University of California San Diego](https://www.youtube.com/watch?v=RFbWW3Do9eo)
+- [Stacks, University of California San Diego](https://www.coursera.org/lecture/data-structures/stacks-UdKzQ)
 
 ---
 
