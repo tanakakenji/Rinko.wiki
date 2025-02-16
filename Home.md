@@ -8,4 +8,5 @@
 
 # データ構造
 
-- [Matrix]()
+- [Matrix](https://github.com/tanakakenji/Rinko/wiki/Matrix)
+- [Linked List](https://github.com/tanakakenji/Rinko/wiki/Linked-List)
