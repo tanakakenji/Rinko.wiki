@@ -10,3 +10,5 @@
 
 - [Matrix](https://github.com/tanakakenji/Rinko/wiki/Matrix)
 - [Linked List](https://github.com/tanakakenji/Rinko/wiki/Linked-List)
+- [Queue](https://github.com/tanakakenji/Rinko/wiki/Queue)
+- [Stack](https://github.com/tanakakenji/Rinko/wiki/Stack)
