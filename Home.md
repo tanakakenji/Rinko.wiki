@@ -1,3 +1,7 @@
+# リファクタリング
+
+
+
 # アルゴリズム
 
 - [Array](https://github.com/tanakakenji/Rinko/wiki/Array)
